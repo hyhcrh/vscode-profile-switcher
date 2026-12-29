@@ -136,8 +136,8 @@ async function switchForRules(
   }
   if (targetByFolders.size !== 0) {
     //
-    let getParentFolder = () => {
-      let _parent = currentFolder.split("\\");
+    const getParentFolder = () => {
+      const _parent = currentFolder.split("\\");
       _parent.splice(-1, 1);
       return _parent;
     };
@@ -161,7 +161,7 @@ async function switchForRules(
   if (targetByPattern.size !== 0) {
     //
     for (const pattern of targetByPattern.keys()) {
-      let { include, exclude } = pattern;
+      const { include, exclude } = pattern;
       if (await matchPattern(currentFolder, include, exclude, 5)) {
         return switchToTarget(targetByPattern.get(pattern));
       }
@@ -183,8 +183,8 @@ async function switchForRules(
     exclude?: string | null,
     maxResults?: number
   ) {
-    let patternList: vscode.RelativePattern[] = [];
-    let resultList: vscode.Uri[][] = [];
+    const patternList: vscode.RelativePattern[] = [];
+    const resultList: vscode.Uri[][] = [];
     for (const _include of include) {
       const _pattern = new vscode.RelativePattern(folder, _include);
       patternList.push(_pattern);

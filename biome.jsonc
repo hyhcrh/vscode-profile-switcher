@@ -3,16 +3,16 @@
   "files": {
     "includes": ["!!webpack.config.js"]
   },
-  "linter":{
-    "rules":{
-      "correctness":{
-        "noUndeclaredVariables":"off"
+  "linter": {
+    "rules": {
+      "correctness": {
+        "noUndeclaredVariables": "off"
       },
-      "performance":{
-        "noNamespaceImport":"off"
+      "performance": {
+        "noNamespaceImport": "off"
       },
-      "suspicious":{
-        "noEmptyBlockStatements":"off"
+      "suspicious": {
+        "noEmptyBlockStatements": "off"
       }
     }
   },

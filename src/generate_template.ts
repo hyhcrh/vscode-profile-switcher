@@ -9,7 +9,7 @@ export async function generateTemplate(
     const rule = {
       profile: profileName,
       folders: folder,
-      projectManifestFile:[],
+      projectManifestFile: [],
       pattern: { include: [], exclude: "" },
       fileExts: [],
     };

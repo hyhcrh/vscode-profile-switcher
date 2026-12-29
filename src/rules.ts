@@ -3,8 +3,9 @@ import { EXTENSION_NAME } from "./extension";
 
 export class RulesMap {
   targetByFolders: Map<string[], string> = new Map();
-  targetByManifest: Map< string[], string> = new Map();
-  targetByPattern: Map< { include: string[]; exclude?: string }, string> = new Map();
+  targetByManifest: Map<string[], string> = new Map();
+  targetByPattern: Map<{ include: string[]; exclude?: string }, string> =
+    new Map();
   targetByFileExts: Map<string[], string> = new Map();
 
   constructor(locationIdByProfile: Map<string, string>) {
@@ -13,14 +14,14 @@ export class RulesMap {
       {
         profile: string;
         folders?: string[];
-        projectManifestFile?:string[];
+        projectManifestFile?: string[];
         pattern?: { include: string[]; exclude?: string };
         fileExts?: string[];
       }[]
     >("rules", []);
 
     for (const rule of rules) {
-      let { profile, folders, projectManifestFile, pattern, fileExts } = rule;
+      const { profile, folders, projectManifestFile, pattern, fileExts } = rule;
       let locationId = locationIdByProfile.get(profile);
       if (!locationId) {
         locationId = "null";

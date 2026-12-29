@@ -24,7 +24,7 @@ export class Environment {
     return vscode.Uri.file(this.globalStoragePath);
   }
   resolveGlobalStatePath(context: vscode.ExtensionContext) {
-    let portableAppPath = process.env.VSCODE_PORTABLE;
+    const portableAppPath = process.env.VSCODE_PORTABLE;
     let globalStoragePath: string;
     if (portableAppPath === undefined) {
       globalStoragePath = path.join(
