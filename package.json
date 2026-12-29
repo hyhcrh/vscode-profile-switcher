@@ -43,7 +43,7 @@
     "compile-tests": "tsc -p . --outDir out",
     "watch-tests": "tsc -p . -w --outDir out",
     "pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
-    "lint": "eslint src",
+    "lint": "biome check src",
     "test": "vscode-test"
   },
   "devDependencies": {
