@@ -1,8 +1,8 @@
 import * as vscode from "vscode";
 import { Environment } from "./environment";
-import { generateTemplate, TEMPLATE_FILE_NAME } from "./generate_template";
+import { generateTemplate, TEMPLATE_FILE_NAME } from "./generate-template";
 import { RulesMap } from "./rules";
-import { WorkbenchState } from "./workbench_state";
+import { WorkbenchState } from "./workbench-state";
 
 export const EXTENSION_NAME = "profileSwitcher";
 
