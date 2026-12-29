@@ -1,6 +1,14 @@
 import * as vscode from "vscode";
 import { EXTENSION_NAME } from "./extension";
 
+export type ProfileRule = {
+  profile: string;
+  folders?: string[];
+  projectManifestFile?: string[];
+  pattern?: { include: string[]; exclude?: string };
+  fileExts?: string[];
+};
+
 export class RulesMap {
   targetByFolders: Map<string[], string> = new Map();
   targetByManifest: Map<string[], string> = new Map();
@@ -10,15 +18,7 @@ export class RulesMap {
 
   constructor(locationIdByProfile: Map<string, string>) {
     const config = vscode.workspace.getConfiguration(EXTENSION_NAME);
-    const rules = config.get<
-      {
-        profile: string;
-        folders?: string[];
-        projectManifestFile?: string[];
-        pattern?: { include: string[]; exclude?: string };
-        fileExts?: string[];
-      }[]
-    >("rules", []);
+    const rules = config.get<ProfileRule[]>("rules", []);
 
     for (const rule of rules) {
       const { profile, folders, projectManifestFile, pattern, fileExts } = rule;

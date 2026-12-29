@@ -1,12 +1,13 @@
 import * as vscode from "vscode";
+import type { ProfileRule } from "./rules";
 export const TEMPLATE_FILE_NAME = "switcher_rules_template.jsonc";
 export async function generateTemplate(
   locationIdByProfile: Map<string, string>
 ) {
-  const template = [];
+  const template: ProfileRule[] = [];
   for (const profileName of locationIdByProfile.keys()) {
     const folder = [`${profileName}-proj`];
-    const rule = {
+    const rule: ProfileRule = {
       profile: profileName,
       folders: folder,
       projectManifestFile: [],

@@ -205,7 +205,7 @@ async function switchForRules(
 //
 function switchForActiveFile(
   document: vscode.TextDocument,
-  targetByFileExts: Map<any, any>
+  targetByFileExts: Map<string[], string>
 ) {
   const activeFileExt = getActiveFileExt(document);
   if (!activeFileExt) {
@@ -218,19 +218,21 @@ function switchForActiveFile(
       return switchToTarget(targetByFileExts.get(fileExts));
     }
   }
-  //
-  function matchFileExts(fileExts: string[], activeFileExt: string) {
-    return fileExts.includes(activeFileExt);
+}
+
+//
+function matchFileExts(fileExts: string[], activeFileExt: string) {
+  return fileExts.includes(activeFileExt);
+}
+
+//
+function getActiveFileExt(document: vscode.TextDocument) {
+  const fileName = document.fileName;
+  if (!fileName || fileName.includes(TEMPLATE_FILE_NAME)) {
+    return null;
   }
-  //
-  function getActiveFileExt(document: vscode.TextDocument) {
-    const fileName = document.fileName;
-    if (!fileName || fileName.includes(TEMPLATE_FILE_NAME)) {
-      return null;
-    }
-    const parts = fileName.split(".");
-    return parts.length > 1 ? parts.pop() : null;
-  }
+  const parts = fileName.split(".");
+  return parts.length > 1 ? parts.pop() : null;
 }
 
 //
